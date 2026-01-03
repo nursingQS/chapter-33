@@ -1,0 +1,2048 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pediatric Nursing Flashcards - Chapter 33: Musculoskeletal & Articular Dysfunction</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', 'Arial', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            min-height: 100vh;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            height: 96vh;
+            background: #f9f9f9;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            border: 3px solid #7f8c8d;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            color: white;
+            padding: 12px 15px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" opacity="0.1"><path d="M50,10 L70,30 L60,50 L40,50 L30,30 Z" fill="white"/><circle cx="50" cy="30" r="5" fill="white"/><circle cx="35" cy="40" r="3" fill="white"/><circle cx="65" cy="40" r="3" fill="white"/></svg>');
+            background-size: 80px 80px;
+        }
+        
+        .header h1 {
+            font-size: 1.5rem;
+            margin-bottom: 4px;
+            position: relative;
+            color: #ecf0f1;
+            line-height: 1.2;
+        }
+        
+        .header .subtitle {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            position: relative;
+            color: #bdc3c7;
+            margin-bottom: 8px;
+        }
+        
+        .progress {
+            background: #2c3e50;
+            height: 6px;
+            width: 100%;
+            flex-shrink: 0;
+            border-radius: 0 0 5px 5px;
+        }
+        
+        .progress-bar {
+            background: linear-gradient(90deg, #7f8c8d, #95a5a6);
+            height: 100%;
+            width: 0%;
+            transition: width 0.4s ease;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .section-nav {
+            display: flex;
+            gap: 6px;
+            padding: 8px 10px;
+            background: linear-gradient(135deg, #34495e, #2c3e50);
+            border-bottom: 1px solid #7f8c8d;
+            flex-shrink: 0;
+            overflow-x: auto;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .section-btn {
+            padding: 5px 10px;
+            border: 2px solid #7f8c8d;
+            background: rgba(255,255,255,0.95);
+            color: #2c3e50;
+            border-radius: 15px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 0.75rem;
+            white-space: nowrap;
+            flex-shrink: 0;
+            min-width: 120px;
+            text-align: center;
+        }
+        
+        .section-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(127, 140, 141, 0.4);
+        }
+        
+        .section-btn.active {
+            background: linear-gradient(135deg, #7f8c8d, #95a5a6);
+            color: white;
+            border-color: #2c3e50;
+            box-shadow: 0 6px 12px rgba(127, 140, 141, 0.5);
+        }
+        
+        .flashcard {
+            padding: 12px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: #f9f9f9;
+            overflow: hidden;
+            min-height: 0;
+        }
+        
+        .question-container {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            margin-bottom: 8px;
+            background: white;
+            padding: 12px;
+            border-radius: 10px;
+            border-left: 6px solid #7f8c8d;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+            flex-shrink: 0;
+        }
+        
+        .question-icon {
+            background: linear-gradient(135deg, #2c3e50, #7f8c8d);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            font-weight: bold;
+            flex-shrink: 0;
+            box-shadow: 0 4px 8px rgba(44, 62, 80, 0.4);
+        }
+        
+        .question {
+            font-size: 0.9rem;
+            line-height: 1.4;
+            color: #2c3e50;
+            flex-grow: 1;
+            font-weight: 500;
+            overflow-wrap: break-word;
+            hyphens: auto;
+        }
+        
+        .multiple-select-indicator {
+            background: #e74c3c;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 15px;
+            font-size: 0.7rem;
+            font-weight: bold;
+            margin-left: 6px;
+            white-space: nowrap;
+            box-shadow: 0 3px 6px rgba(231, 76, 60, 0.3);
+            flex-shrink: 0;
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 8px;
+            flex: 1;
+            overflow: hidden;
+            min-height: 0;
+        }
+        
+        .option {
+            padding: 8px 10px;
+            border: 2px solid #dfe6e9;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: white;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 0.85rem;
+            line-height: 1.3;
+            flex-shrink: 0;
+            min-height: 45px;
+        }
+        
+        .option:hover {
+            background: #f1f8ff;
+            border-color: #95a5a6;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(149, 165, 166, 0.2);
+        }
+        
+        .option-letter {
+            background: #ecf0f1;
+            color: #2c3e50;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+            font-size: 0.8rem;
+            border: 2px solid #bdc3c7;
+        }
+        
+        /* CORRECT - ALWAYS GREEN */
+        .option.correct {
+            background: #e8f5e9;
+            border-color: #27ae60;
+            color: #219653;
+        }
+        
+        .option.correct .option-letter {
+            background: #27ae60;
+            color: white;
+            border-color: #27ae60;
+        }
+        
+        /* INCORRECT - ALWAYS RED */
+        .option.incorrect {
+            background: #ffebee;
+            border-color: #e74c3c;
+            color: #c0392b;
+        }
+        
+        .option.incorrect .option-letter {
+            background: #e74c3c;
+            color: white;
+            border-color: #e74c3c;
+        }
+        
+        .option.selected {
+            background: #f1f8ff;
+            border-color: #7f8c8d;
+            color: #2c3e50;
+        }
+        
+        .option.selected .option-letter {
+            background: #7f8c8d;
+            color: white;
+            border-color: #2c3e50;
+        }
+        
+        .feedback {
+            padding: 8px 10px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            display: none;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            flex-shrink: 0;
+        }
+        
+        .feedback.correct {
+            background: #e8f5e9;
+            border: 3px solid #27ae60;
+            color: #219653;
+            display: flex;
+        }
+        
+        .feedback.incorrect {
+            background: #ffebee;
+            border: 3px solid #e74c3c;
+            color: #c0392b;
+            display: flex;
+        }
+        
+        .feedback-icon {
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 12px;
+            background: #ecf0f1;
+            border-top: 2px solid #bdc3c7;
+            flex-shrink: 0;
+            gap: 8px;
+        }
+        
+        .counter {
+            font-weight: bold;
+            color: #2c3e50;
+            font-size: 0.9rem;
+            background: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            border: 2px solid #7f8c8d;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+            flex-shrink: 0;
+        }
+        
+        .btn {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.8rem;
+            white-space: nowrap;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #2c3e50, #7f8c8d);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 16px rgba(44, 62, 80, 0.4);
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(135deg, #95a5a6, #2c3e50);
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 16px rgba(149, 165, 166, 0.4);
+        }
+        
+        .btn-warning {
+            background: linear-gradient(135deg, #f39c12, #e67e22);
+            color: #212529;
+        }
+        
+        .btn-warning:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 16px rgba(243, 156, 18, 0.4);
+        }
+        
+        .btn-danger {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 16px rgba(231, 76, 60, 0.4);
+        }
+        
+        .rationale {
+            background: linear-gradient(135deg, #fff8e1, #ffeaa7);
+            border: 3px solid #f39c12;
+            border-radius: 10px;
+            padding: 10px;
+            margin-top: 8px;
+            display: none;
+            box-shadow: 0 4px 12px rgba(243, 156, 18, 0.2);
+            flex-shrink: 0;
+            overflow: hidden;
+            max-height: 120px;
+        }
+        
+        .rationale.show {
+            display: block;
+            animation: slideIn 0.5s ease;
+        }
+        
+        .rationale h4 {
+            color: #d35400;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.9rem;
+        }
+        
+        .rationale p {
+            color: #e17055;
+            line-height: 1.4;
+            font-size: 0.8rem;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .stats {
+            display: flex;
+            gap: 6px;
+            justify-content: center;
+            margin-top: 4px;
+            flex-wrap: wrap;
+            flex-shrink: 0;
+        }
+        
+        .stat {
+            background: rgba(255,255,255,0.2);
+            padding: 4px 8px;
+            border-radius: 15px;
+            font-size: 0.7rem;
+            white-space: nowrap;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+        
+        .cancel-selection {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+            margin: 0 auto 8px auto;
+            display: none;
+            box-shadow: 0 4px 10px rgba(231, 76, 60, 0.3);
+            flex-shrink: 0;
+        }
+        
+        .cancel-selection:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 16px rgba(231, 76, 60, 0.4);
+        }
+        
+        .cancel-selection.show {
+            display: flex;
+        }
+        
+        .multiple-select-instructions {
+            text-align: center;
+            color: #e74c3c;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 0.8rem;
+            background: #fff9c4;
+            padding: 6px;
+            border-radius: 8px;
+            border: 2px solid #ffeaa7;
+            flex-shrink: 0;
+        }
+        
+        .matching-container {
+            background: linear-gradient(135deg, #f9f9f9, #ecf0f1);
+            border-radius: 8px;
+            padding: 10px;
+            border: 2px solid #dfe6e9;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            min-height: 0;
+        }
+        
+        .matching-question {
+            font-size: 0.85rem;
+            color: #2c3e50;
+            font-weight: 500;
+            margin-bottom: 10px;
+            padding: 8px;
+            background: white;
+            border-radius: 8px;
+            border: 2px solid #dfe6e9;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            max-height: 3em;
+            flex-shrink: 0;
+        }
+        
+        .matching-options {
+            flex: 1;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 5px;
+            overflow: hidden;
+            padding: 2px;
+            min-height: 0;
+        }
+        
+        .matching-option {
+            padding: 8px;
+            border: 2px dashed #95a5a6;
+            border-radius: 6px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s ease;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #7f8c8d;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 40px;
+            overflow: hidden;
+            line-height: 1.2;
+        }
+        
+        .matching-option:hover {
+            background: #f8f9fa;
+            border-style: solid;
+            border-color: #7f8c8d;
+        }
+        
+        .matching-option.correct {
+            background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+            border-color: #27ae60;
+            border-style: solid;
+            color: #219653;
+        }
+        
+        .matching-option.incorrect {
+            background: linear-gradient(135deg, #ffebee, #ffcdd2);
+            border-color: #e74c3c;
+            border-style: solid;
+            color: #c0392b;
+        }
+        
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1) !important;
+        }
+        
+        /* Remove all scrollbars */
+        .options,
+        .matching-options,
+        .rationale,
+        .container,
+        .flashcard,
+        body {
+            overflow: hidden !important;
+            -ms-overflow-style: none !important;
+            scrollbar-width: none !important;
+        }
+        
+        .options::-webkit-scrollbar,
+        .matching-options::-webkit-scrollbar,
+        .rationale::-webkit-scrollbar {
+            display: none !important;
+            width: 0 !important;
+            height: 0 !important;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                height: 98vh;
+            }
+            
+            .section-btn {
+                min-width: 100px;
+                font-size: 0.7rem;
+                padding: 4px 8px;
+            }
+            
+            .matching-options {
+                grid-template-columns: 1fr;
+            }
+            
+            .header {
+                padding: 10px 12px;
+            }
+            
+            .header h1 {
+                font-size: 1.2rem;
+            }
+            
+            .navigation {
+                padding: 8px 10px;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 6px;
+            }
+            
+            .counter {
+                order: -1;
+                width: 100%;
+                text-align: center;
+                margin-bottom: 4px;
+                font-size: 0.8rem;
+            }
+            
+            .btn {
+                padding: 6px 10px;
+                font-size: 0.75rem;
+            }
+            
+            .question {
+                font-size: 0.85rem;
+            }
+            
+            .option {
+                font-size: 0.8rem;
+                padding: 6px 8px;
+                min-height: 40px;
+            }
+            
+            .question-icon {
+                width: 35px;
+                height: 35px;
+                font-size: 0.9rem;
+            }
+            
+            .option-letter {
+                width: 22px;
+                height: 22px;
+                font-size: 0.75rem;
+            }
+        }
+        
+        @media (max-height: 700px) {
+            .container {
+                height: 99vh;
+            }
+            
+            .header {
+                padding: 8px 10px;
+            }
+            
+            .header h1 {
+                font-size: 1.1rem;
+            }
+            
+            .header .subtitle {
+                font-size: 0.8rem;
+            }
+            
+            .question-container {
+                padding: 10px;
+                margin-bottom: 6px;
+            }
+            
+            .question {
+                font-size: 0.8rem;
+                line-height: 1.3;
+            }
+            
+            .option {
+                padding: 6px 8px;
+                min-height: 35px;
+                font-size: 0.75rem;
+            }
+            
+            .navigation {
+                padding: 6px 8px;
+            }
+            
+            .rationale {
+                max-height: 80px;
+                padding: 8px;
+            }
+            
+            .feedback {
+                padding: 6px 8px;
+                font-size: 0.75rem;
+            }
+            
+            .option-letter {
+                width: 20px;
+                height: 20px;
+                font-size: 0.7rem;
+            }
+            
+            .stats {
+                display: none;
+            }
+        }
+        
+        @media (max-height: 600px) {
+            .question-container {
+                padding: 8px;
+            }
+            
+            .question-icon {
+                width: 30px;
+                height: 30px;
+                font-size: 0.8rem;
+            }
+            
+            .option {
+                min-height: 30px;
+                padding: 4px 6px;
+                font-size: 0.7rem;
+            }
+            
+            .option-letter {
+                width: 18px;
+                height: 18px;
+                font-size: 0.65rem;
+            }
+            
+            .btn {
+                padding: 5px 8px;
+                font-size: 0.7rem;
+            }
+            
+            .rationale {
+                max-height: 60px;
+                padding: 6px;
+            }
+            
+            .rationale p {
+                font-size: 0.7rem;
+                line-height: 1.3;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🦴 Chapter 33: The Child with Musculoskeletal or Articular Dysfunction</h1>
+            <div class="subtitle">Orthopedic Nursing Flashcards - Bones, Joints & Movement Theme</div>
+            <div class="stats">
+                <div class="stat">📚 49 MC + 8 MR + 4 Dosage</div>
+                <div class="stat">🎯 Immediate Feedback</div>
+                <div class="stat">✅ Green/Red System</div>
+                <div class="stat">🔄 Multiple Question Types</div>
+            </div>
+        </div>
+        <div class="progress">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+        
+        <div class="section-nav">
+            <button class="section-btn active" onclick="setSection('multiple-choice')">Multiple Choice (49)</button>
+            <button class="section-btn" onclick="setSection('multiple-response')">Multiple Response (8)</button>
+            <button class="section-btn" onclick="setSection('dosage')">Dosage Calculations (4)</button>
+            <button class="section-btn" onclick="setSection('fracture-types')">Fracture Types (4)</button>
+            <button class="section-btn" onclick="setSection('all')">All Mixed (65)</button>
+        </div>
+        
+        <div class="flashcard">
+            <div class="question-container">
+                <div class="question-icon" id="questionNumber">1</div>
+                <div class="question" id="question"></div>
+                <div class="multiple-select-indicator" id="multipleSelectIndicator" style="display: none;">Multiple Answers</div>
+            </div>
+            
+            <div class="multiple-select-instructions" id="multipleSelectInstructions" style="display: none;">
+                💡 Select ALL correct answers
+            </div>
+            
+            <div class="options" id="options"></div>
+            
+            <div class="matching-container" id="matchingContainer" style="display: none;">
+                <div class="matching-question" id="matchingQuestion"></div>
+                <div class="matching-options" id="matchingOptions"></div>
+            </div>
+            
+            <button class="btn cancel-selection" id="cancelBtn" onclick="cancelSelection()">
+                🔄 Reset
+            </button>
+            
+            <div class="feedback" id="feedback">
+                <div class="feedback-icon" id="feedbackIcon"></div>
+                <div id="feedbackText"></div>
+            </div>
+            <div class="rationale" id="rationale">
+                <h4>💡 Rationale:</h4>
+                <p id="rationaleText"></p>
+            </div>
+        </div>
+        
+        <div class="navigation">
+            <button class="btn btn-secondary" id="prevBtn" onclick="previousCard()">
+                ⬅️ Prev
+            </button>
+            <div class="counter" id="counter">1/49</div>
+            <button class="btn btn-warning" id="submitBtn" onclick="submitAnswer()" style="display: none;">
+                ✅ Submit
+            </button>
+            <button class="btn btn-primary" id="nextBtn" onclick="nextCard()">
+                Next ➡️
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Chapter 33 Data - Musculoskeletal or Articular Dysfunction
+        const sections = {
+            'multiple-choice': [
+                {
+                    question: "An 8-year-old child is hit by a motor vehicle in the school parking lot. The school nurse notes that the child is responding to verbal stimulation but is not moving his extremities when requested. What is the first action the nurse should take?",
+                    options: [
+                        "Wait for the child's parents to arrive.",
+                        "Move the child out of the parking lot.",
+                        "Have someone notify the emergency medical services (EMS) system.",
+                        "Help the child stand to return to play."
+                    ],
+                    correct: 2,
+                    rationale: "The child was involved in a motor vehicle collision and at this time is not able to move his extremities. The child needs immediate attention at a hospital for assessment of the possibility of a spinal cord injury. Because the child cannot move his extremities, the child should not be moved until his cervical and vertebral spines are stabilized. The EMS team can appropriately stabilize the spinal column for transport."
+                },
+                {
+                    question: "The nurse stops to assist an adolescent who has experienced severe trauma when hit by a motorcycle. The emergency medical system (EMS) has been activated. The first person who provided assistance applied a tourniquet to the child's leg because of arterial bleeding. What should the nurse do related to the tourniquet?",
+                    options: [
+                        "Loosen the tourniquet.",
+                        "Leave the tourniquet in place.",
+                        "Remove the tourniquet and apply direct pressure if bleeding is still present.",
+                        "Remove the tourniquet every 5 minutes, leaving it off for 30 seconds each time."
+                    ],
+                    correct: 1,
+                    rationale: "A tourniquet is applied only as a last resort, and then it is left in place and not loosened until definitive treatment is available. After the tourniquet is applied, skin and tissue necrosis occur below the site. Loosening or removing the tourniquet allows toxins from the tissue necrosis to be released into the circulation. This can induce systemic, deadly tourniquet shock."
+                },
+                {
+                    question: "What is a physiologic effect of immobilization on children?",
+                    options: [
+                        "Metabolic rate increases.",
+                        "Venous return improves because the child is in the supine position.",
+                        "Circulatory stasis can lead to thrombus and embolus formation.",
+                        "Bone calcium increases, releasing excess calcium into the body (hypercalcemia)."
+                    ],
+                    correct: 2,
+                    rationale: "The physiologic effects of immobilization, as a result of decreased muscle contraction, include venous stasis. This can lead to pulmonary emboli or thrombi. The metabolic rate decreases with immobilization. With the loss of muscle contraction, there is a decreased venous return to the heart. Calcium leaves the bone during immobilization, leading to bone demineralization and increasing the calcium ion concentration in the blood."
+                },
+                {
+                    question: "What condition can result from the bone demineralization associated with immobility?",
+                    options: [
+                        "Osteoporosis",
+                        "Pooling of blood",
+                        "Urinary retention",
+                        "Susceptibility to infection"
+                    ],
+                    correct: 0,
+                    rationale: "Bone demineralization leads to a negative calcium balance, osteoporosis, pathologic fractures, extraosseous bone formation, and renal calculi. Pooling of blood is a result of the cardiovascular effects of immobilization. Urinary retention is secondary to the effect of immobilization on the urinary tract. Susceptibility to infection can result from the effects of immobilization on the respiratory and renal systems."
+                },
+                {
+                    question: "What measure is important in managing hypercalcemia in a child who is immobilized?",
+                    options: [
+                        "Provide adequate hydration.",
+                        "Change position frequently.",
+                        "Encourage a diet high in calcium.",
+                        "Provide a diet high in calories for healing."
+                    ],
+                    correct: 0,
+                    rationale: "Vigorous hydration is indicated to prevent problems with hypercalcemia. Suggested intake for an adolescent is 3000 to 4000 ml/day of fluids. Diuretics are used to promote the removal of calcium. Changing position is important for skin and respiratory concerns. Calcium in the diet is restricted when possible. A high-protein diet served as frequent snacks with favored foods is recommended."
+                },
+                {
+                    question: "The nurse is caring for an immobilized preschool child. What intervention is helpful during this period of immobilization?",
+                    options: [
+                        "Encourage wearing pajamas.",
+                        "Let the child have few behavioral limitations.",
+                        "Keep the child away from other immobilized children if possible.",
+                        "Take the child for a walk by wagon outside the room."
+                    ],
+                    correct: 3,
+                    rationale: "Transporting the child outside of the room by stretcher, wheelchair, or wagon increases environmental stimuli and provides social contact. Street clothes are preferred for hospitalized children. This decreases the sense of illness and disability. The child needs appropriate limits for both adherence to the medical regimen and developmental concerns."
+                },
+                {
+                    question: "The nurse is teaching parents the proper use of a hip-knee-ankle-foot orthosis (HKAFO) for their 4-year-old child. The parents demonstrate basic essential knowledge by making what statement?",
+                    options: [
+                        "Alcohol will be used twice a day to clean the skin around the brace.",
+                        "Weekly visits to the orthotist are scheduled to check screws for tightness.",
+                        "Initially, a burning sensation is expected and the brace should remain in place.",
+                        "Condition of the skin in contact with the brace should be checked every 4 hours."
+                    ],
+                    correct: 3,
+                    rationale: "This type of brace has several contact points with the child's skin. To minimize the risk of skin breakdown and facilitate use of the brace, vigilant skin monitoring is necessary. Alcohol should not be used on the skin. It is drying. Parents are capable of checking and tightening the screws when necessary. If a burning sensation occurs, the brace should be removed."
+                },
+                {
+                    question: "Immobilization causes what effect on metabolism?",
+                    options: [
+                        "Hypocalcemia",
+                        "Decreased metabolic rate",
+                        "Positive nitrogen balance",
+                        "Increased levels of stress hormones"
+                    ],
+                    correct: 1,
+                    rationale: "Immobilization causes a decreased metabolic rate with slowing of all systems and a decreased food intake. Immobilization leads to hypercalcemia and a negative nitrogen balance secondary to muscle atrophy. Decreased production of stress hormones occurs with decreased physical and emotional coping capacity."
+                },
+                {
+                    question: "What finding is characteristic of fractures in children?",
+                    options: [
+                        "Fractures rarely occur at the growth plate site because it absorbs shock well.",
+                        "Rapidity of healing is inversely related to the child's age.",
+                        "Pliable bones of growing children are less porous than those of adults.",
+                        "The periosteum of a child's bone is thinner, is weaker, and has less osteogenic potential compared to that of an adult."
+                    ],
+                    correct: 1,
+                    rationale: "Healing is more rapid in children. The younger the child, the more rapid the healing process. Nonunion of bone fragments is uncommon except in severe injuries. The epiphyseal plate is the weakest point of long bones and a frequent site of injury during trauma. Children's bones are more pliable and porous than those of adults."
+                },
+                {
+                    question: "A 14-year-old is admitted to the emergency department with a fracture of the right humerus epiphyseal plate through the joint surface. What information does the nurse know regarding this type of fracture?",
+                    options: [
+                        "It will create difficulty because the child is left handed.",
+                        "It will heal slowly because this is the weakest part of the bone.",
+                        "This type of fracture requires different management to prevent bone growth complications.",
+                        "This type of fracture necessitates complete immobilization of the shoulder for 4 to 6 weeks."
+                    ],
+                    correct: 2,
+                    rationale: "This type of fracture (Salter type III) can cause problems with growth in the affected limb. Early and complete assessment is essential to prevent angular deformities and longitudinal growth problems. Healing is usually rapid in the epiphyseal plate area. Complete immobilization is not necessary. Often these injuries are surgically repaired with open reduction and internal fixation."
+                },
+                {
+                    question: "Parents bring a 7-year-old child to the clinic for evaluation of an injured wrist after a bicycle accident. The parents and child are upset, and the child will not allow an examination of the injured arm. What priority nursing intervention should occur at this time?",
+                    options: [
+                        "Send the child to radiology so radiography can be performed.",
+                        "Initiate an intravenous line and administer morphine for the pain.",
+                        "Calmly ask the child to point to where the pain is worst and to wiggle fingers.",
+                        "Have the parents hold the child so that the nurse can examine the arm thoroughly."
+                    ],
+                    correct: 2,
+                    rationale: "Initially, assessment is the priority. Because the child is alert but upset, the nurse should work to gain the child's trust. Initial data are gained by observing the child's ability to move the fingers and to point to the pain. Other important observations at this time are pallor and paresthesia."
+                },
+                {
+                    question: "A 7-year-old child has just had a cast applied for a fractured arm with the wrist and elbow immobilized. What information should be included in the home care instructions?",
+                    options: [
+                        "No restrictions of activity are indicated.",
+                        "Elevate casted arm when both upright and resting.",
+                        "The shoulder should be kept as immobile as possible to avoid pain.",
+                        "Swelling of the fingers is to be expected. Notify a health professional if it persists more than 48 hours."
+                    ],
+                    correct: 1,
+                    rationale: "The injured extremity should be kept elevated while resting and in a sling when upright. This will increase venous return. The child should not engage in strenuous activity for the first few days. Rest with elevation of the extremity is encouraged. Joints above and below the cast on the affected extremity should be moved. Swelling of the fingers may indicate neurovascular damage and should be reported immediately."
+                },
+                {
+                    question: "The nurse uses the five Ps to assess ischemia in a child with a fracture. What finding is considered a late and ominous sign?",
+                    options: [
+                        "Petaling",
+                        "Posturing",
+                        "Paresthesia",
+                        "Positioning"
+                    ],
+                    correct: 2,
+                    rationale: "Paresthesia distal to the injury or cast is an ominous sign that requires immediate notification of the practitioner. Permanent muscle and tissue damage can occur within 6 hours. The other signs of ischemia that need to be reported are pain, pallor, pulselessness, and paralysis."
+                },
+                {
+                    question: "A child is upset because, when the cast is removed from her leg, the skin surface is caked with desquamated skin and sebaceous secretions. What technique should the nurse suggest to remove this material?",
+                    options: [
+                        "Soak in a bathtub.",
+                        "Vigorously scrub the leg.",
+                        "Carefully pick material off the leg.",
+                        "Apply powder to absorb the material."
+                    ],
+                    correct: 0,
+                    rationale: "Simply soaking in the bathtub is usually sufficient for removal of the desquamated skin and sebaceous secretions. Several days may be required to eliminate the accumulation completely. The parents and child should be advised not to scrub the leg vigorously or forcibly remove this material because it may cause excoriation and bleeding."
+                },
+                {
+                    question: "A child with a hip spica cast is being prepared for discharge. Recognizing that caring for a child at home is complex, the nurse should include what instructions for the parents discharge teaching?",
+                    options: [
+                        "Turn every 8 hours.",
+                        "Specially designed car restraints are necessary.",
+                        "Diapers should be avoided to reduce soiling of the cast.",
+                        "Use an abduction bar between the legs to aid in turning."
+                    ],
+                    correct: 1,
+                    rationale: "Standard seat belts and car seats may not be readily adapted for use by children in some casts. Specially designed car seats and restraints meet safety requirements. The child must have position changes much more frequently than every 8 hours. During feeding and play activities, the child should be moved for both physiologic and psychosocial benefit. Diapers and other strategies are necessary to maintain cleanliness. The abduction bar is never used as an aid for turning."
+                },
+                {
+                    question: "What is an appropriate nursing intervention when caring for a child in traction?",
+                    options: [
+                        "Removing adhesive traction straps daily to prevent skin breakdown",
+                        "Assessing for tightness, weakness, or contractures in uninvolved joints and muscles",
+                        "Providing active range of motion exercises to affected extremity three times a day",
+                        "Keeping child prone to maintain good alignment"
+                    ],
+                    correct: 1,
+                    rationale: "Traction places stress on the affected bone, joint, and muscles. The nurse must assess for tightness, weakness, or contractures developing in the uninvolved joints and muscles. The adhesive straps should be released or replaced only when absolutely necessary. Active, passive, or active with resistance exercises should be carried out for the unaffected extremity only."
+                },
+                {
+                    question: "The nurse is caring for a hospitalized adolescent whose femur was fractured 18 hours ago. The adolescent suddenly develops chest pain and dyspnea. The nurse should suspect what complication?",
+                    options: [
+                        "Sepsis",
+                        "Osteomyelitis",
+                        "Pulmonary embolism",
+                        "Acute respiratory tract infection"
+                    ],
+                    correct: 2,
+                    rationale: "Fat emboli are of greatest concern in individuals with fractures of the long bones. Fat droplets from the marrow are transferred to the general circulation, where they are transported to the lung or brain. This type of embolism usually occurs within the second 12 hours after the injury."
+                },
+                {
+                    question: "What statement is correct regarding sports injuries during adolescence?",
+                    options: [
+                        "Conditioning does not help prevent many sports injuries.",
+                        "The increase in strength and vigor during adolescence helps prevent injuries related to fatigue.",
+                        "More injuries occur during organized athletic competition than during recreational sports participation.",
+                        "Adolescents may not possess insight and judgment to recognize when a sports activity is beyond their capabilities."
+                    ],
+                    correct: 3,
+                    rationale: "Injuries occur when the adolescent's body is not suited to the sport or when he or she lacks the insight and judgment to recognize that an activity exceeds his or her physical abilities. More injuries occur when an adolescent's muscles and body systems (respiratory and cardiovascular) are not conditioned to endure physical stress."
+                },
+                {
+                    question: "The middle school nurse is speaking to parents about prevention of injuries as a goal of the physical education program. How should the goal be achieved?",
+                    options: [
+                        "Use of protective equipment at the family's discretion",
+                        "Education of adults to recognize signs that indicate a risk for injury",
+                        "Sports medicine program to help student athletes work through overuse injuries",
+                        "Arrangements for multiple sports to use same athletic fields to accommodate more children"
+                    ],
+                    correct: 1,
+                    rationale: "Adults close to sports activities need to be aware of the early warning signs of fatigue, dehydration, and risk for injury. School policy should require mandatory use of protective equipment. Proper sports medicine therapy does not support working through overuse injuries. Too many students involved in different activities create distractions, which contribute to the child losing focus."
+                },
+                {
+                    question: "A young girl has just injured her ankle at school. In addition to notifying the child's parents, what is the most appropriate, immediate action by the school nurse?",
+                    options: [
+                        "Apply ice.",
+                        "Observe for edema and discoloration.",
+                        "Encourage child to assume a position of comfort.",
+                        "Obtain parental permission for administration of acetaminophen or aspirin."
+                    ],
+                    correct: 0,
+                    rationale: "Soft tissue injuries should be iced immediately. In addition to ice, the extremity should be rested, be elevated, and have compression applied. The nurse observes for the edema while placing a cold pack. The applying of ice can reduce the severity of the injury."
+                },
+                {
+                    question: "A student athlete was injured during a basketball game. The nurse observes significant swelling. The player states he thought he heard a pop, that the pain is pretty bad, and that the ankle feels as if it is coming apart. Based on this description, the nurse suspects what injury?",
+                    options: [
+                        "Sprain",
+                        "Fracture",
+                        "Dislocation",
+                        "Stress fracture"
+                    ],
+                    correct: 0,
+                    rationale: "Sprains account for approximately 75% of all ankle injuries in children. A sprain results when the trauma is so severe that a ligament is either stretched or partially or completely torn by the force created as a joint is twisted or wrenched."
+                },
+                {
+                    question: "An adolescent comes to the school nurse after experiencing shin splints during a track meet. What reassurance should the nurse offer?",
+                    options: [
+                        "Shin splints are expected in runners.",
+                        "Ice, rest, and nonsteroidal antiinflammatory drugs (NSAIDs) usually relieve pain.",
+                        "It is generally best to run around and work the pain out.",
+                        "Moist heat and acetaminophen are indicated for this type of injury."
+                    ],
+                    correct: 1,
+                    rationale: "Shin splints result when the ligaments tear away from the tibial shaft and cause pain. Actions that have an antiinflammatory effect are indicated for shin splints. Ice, rest, and NSAIDs are the usual treatment."
+                },
+                {
+                    question: "The nurse at a summer camp recognizes the signs of heatstroke in an adolescent girl. Her temperature is 40°C (104°F). She is slightly confused but able to drink water. Nursing care while waiting for transport to the hospital should include what intervention?",
+                    options: [
+                        "Administer antipyretics.",
+                        "Administer salt tablets.",
+                        "Apply towels wet with cool water.",
+                        "Sponge with solution of rubbing alcohol and water."
+                    ],
+                    correct: 2,
+                    rationale: "Heatstroke is a failure of normal thermoregulatory mechanisms. The onset is rapid with initial symptoms of headache, weakness, and disorientation. Immediate care is relocation to a cool environment, removal of clothing, and applying of cool water (wet towels or immersion)."
+                },
+                {
+                    question: "What is the recommended drink for athletes during practice and competition?",
+                    options: [
+                        "Sports drinks to replace carbohydrates",
+                        "Cold water for gastrointestinal tract rapid absorption",
+                        "Carbonated beverages to help with acid-base balance",
+                        "Enhanced performance carbohydrate-electrolyte drinks"
+                    ],
+                    correct: 1,
+                    rationale: "Water is recommended for most athletes, who should drink 4 to 8 oz every 15 to 20 minutes. Cold water facilitates rapid gastric emptying and intestinal absorption. Most carbohydrate sports drinks have 6% to 8% carbohydrate, which can cause gastrointestinal upset."
+                },
+                {
+                    question: "The nurse is teaching the girls varsity sports teams about the female athlete triad. What is essential information to include?",
+                    options: [
+                        "They should take low to moderate calcium to avoid hypercalcemia.",
+                        "They have strong bones because of the athletic training.",
+                        "Pregnancy can occur in the absence of menstruation.",
+                        "A diet high in carbohydrates accommodates increased training."
+                    ],
+                    correct: 2,
+                    rationale: "Sexually active teenagers, regardless of menstrual status, need to consider contraceptive precautions. Increased calcium (1500 mg) is recommended for amenorrheic athletes. The decreased estrogen in girls with the female athlete triad, coupled with potentially inadequate diet, leads to osteoporosis."
+                },
+                {
+                    question: "Parents are considering treatment options for their 5-year-old child with Legg-Calvé-Perthes disease. Both surgical and conservative therapies are appropriate. They are able to verbalize the differences between the therapies when they make what statement?",
+                    options: [
+                        "All therapies require extended periods of bed rest.",
+                        "Conservative therapy will be required until puberty.",
+                        "Our child cannot attend school during the treatment phase.",
+                        "Surgical correction requires a 3- to 4-month recovery period."
+                    ],
+                    correct: 3,
+                    rationale: "Surgical correction involves additional risks of anesthesia, infection, and possibly blood transfusion. The recovery period is only 3 to 4 months rather than the 2 to 4 years of conservative therapies. The use of nonweight-bearing appliances and surgical intervention does not require prolonged bed rest."
+                },
+                {
+                    question: "A 4-year-old child is placed in Buck extension traction for Legg-Calvé-Perthes disease. He is crying with pain as the nurse assesses the skin of his right foot and sees that it is pale with an absence of pulse. What should the nurse do first?",
+                    options: [
+                        "Reposition the child and notify the practitioner.",
+                        "Notify the practitioner of the changes noted.",
+                        "Give the child medication to relieve the pain.",
+                        "Chart the observations and check the extremity again in 15 minutes."
+                    ],
+                    correct: 1,
+                    rationale: "The absence of a pulse and change in color of the foot must be reported immediately for evaluation by the practitioner. This is an emergency condition. Pain medication should be given after the practitioner is notified. The findings should be documented with ongoing assessment."
+                },
+                {
+                    question: "What term is used to describe an abnormally increased convex angulation in the curvature of the thoracic spine?",
+                    options: [
+                        "Scoliosis",
+                        "Lordosis",
+                        "Kyphosis",
+                        "Ankylosis"
+                    ],
+                    correct: 2,
+                    rationale: "Kyphosis is an abnormally increased convex angulation in the curvature of the thoracic spine. Scoliosis is a complex spinal deformity usually involving lateral curvature. Lordosis is an accentuation of the cervical or lumbar curvature beyond physiologic limits. Ankylosis is the immobility of a joint."
+                },
+                {
+                    question: "When does idiopathic scoliosis become most noticeable?",
+                    options: [
+                        "In the newborn period",
+                        "When the child starts to walk",
+                        "During the preadolescent growth spurt",
+                        "During adolescence"
+                    ],
+                    correct: 2,
+                    rationale: "Idiopathic scoliosis is most noticeable during the preadolescent growth spurt. It is seldom apparent before age 10 years."
+                },
+                {
+                    question: "A preadolescent has been diagnosed with scoliosis. The planned therapy is the use of a thoracolumbosacral orthotic. The preadolescent asks how long she will have to wear the brace. What is the appropriate response by the nurse?",
+                    options: [
+                        "For as long as you have been told.",
+                        "Most preadolescents use the brace for 6 months.",
+                        "Until your vertebral column has reached skeletal maturity.",
+                        "It will be necessary to wear the brace for the rest of your life."
+                    ],
+                    correct: 2,
+                    rationale: "Bracing can halt or slow the progress of most curvatures. They must be used continuously until the child reaches skeletal maturity. When skeletal growth is complete, bracing is no longer effective."
+                },
+                {
+                    question: "A 17-year-old patient is returning to the surgical unit after Luque instrumentation for scoliosis repair. In addition to the usual postoperative care, what additional intervention will be needed?",
+                    options: [
+                        "Position changes are made by log rolling.",
+                        "Assistance is needed to use the bathroom.",
+                        "The head of the bed is elevated to minimize spinal headache.",
+                        "Passive range of motion is instituted to prevent neurologic injury."
+                    ],
+                    correct: 0,
+                    rationale: "After scoliosis repair using a Luque procedure, the adolescent is turned by log rolling to prevent damage to the fusion and instrumentation. The patient is kept flat in bed for the first 12 hours and is not ambulatory until the second or third postoperative day."
+                },
+                {
+                    question: "What is the primary method of treating osteomyelitis?",
+                    options: [
+                        "Joint replacement",
+                        "Bracing and casting",
+                        "Intravenous antibiotic therapy",
+                        "Long-term corticosteroid therapy"
+                    ],
+                    correct: 2,
+                    rationale: "Osteomyelitis is an infection of the bone, most commonly caused by Staphylococcus aureus infection. The treatment of choice is antibiotics. Joint replacement, bracing and casting, and long-term corticosteroid therapy are not indicated for infectious processes."
+                },
+                {
+                    question: "What nursing intervention is most appropriate when caring for the child with osteomyelitis?",
+                    options: [
+                        "Encourage frequent ambulation.",
+                        "Administer antibiotics with meals.",
+                        "Move and turn the child carefully and gently to minimize pain.",
+                        "Provide active range of motion exercises for the affected extremity."
+                    ],
+                    correct: 2,
+                    rationale: "During the acute phase, any movement of the affected limb causes discomfort to the child. Careful positioning with the affected limb supported is necessary. Weight bearing is not permitted until healing is well under way to avoid pathologic fractures. Intravenous antibiotics are used initially."
+                },
+                {
+                    question: "What statement is true concerning osteogenesis imperfecta (OI)?",
+                    options: [
+                        "It is easily treated.",
+                        "It is an inherited disorder.",
+                        "Braces and exercises are of no therapeutic value.",
+                        "Later onset disease usually runs a more difficult course."
+                    ],
+                    correct: 1,
+                    rationale: "OI is a heterogeneous, autosomal dominant disorder characterized by fractures and bone deformity. Treatment is primarily supportive. Several investigational therapies are being evaluated. The primary goal of therapy is rehabilitation."
+                },
+                {
+                    question: "What is a major goal for the therapeutic management of juvenile idiopathic arthritis (JIA)?",
+                    options: [
+                        "Control pain and preserve joint function.",
+                        "Minimize use of joint and achieve cure.",
+                        "Prevent skin breakdown and relieve symptoms.",
+                        "Reduce joint discomfort and regain proper alignment."
+                    ],
+                    correct: 0,
+                    rationale: "The goals of therapy are to control pain, preserve joint range of motion and function, minimize the effects of inflammation, and promote normal growth and development. There is no cure for JIA at this time."
+                },
+                {
+                    question: "A child with juvenile idiopathic arthritis (JIA) is started on a nonsteroidal antiinflammatory drug (NSAID). What nursing consideration should be included?",
+                    options: [
+                        "Monitor heart rate.",
+                        "Administer NSAIDs between meals.",
+                        "Check for abdominal pain and bloody stools.",
+                        "Expect inflammation to be gone in 3 or 4 days."
+                    ],
+                    correct: 2,
+                    rationale: "NSAIDs are the first-line drugs used in JIA. Potential side effects include gastrointestinal (GI), renal, and hepatic side effects. The child is at risk for GI bleeding and elevated blood pressure. NSAIDs should be given with meals to minimize gastrointestinal problems. The antiinflammatory response usually takes 3 weeks before effectiveness can be evaluated."
+                },
+                {
+                    question: "What is an important nursing consideration when caring for a child with juvenile idiopathic arthritis (JIA)?",
+                    options: [
+                        "Apply ice packs to relieve acute swelling and pain.",
+                        "Administer acetaminophen to reduce inflammation.",
+                        "Teach the child and family correct administration of medications.",
+                        "Encourage range of motion exercises during periods of inflammation."
+                    ],
+                    correct: 2,
+                    rationale: "The management of JIA is primarily pharmacologic. The family should be instructed regarding administration of medications and the value of a regular schedule of administration to maintain a satisfactory blood level in the body. Warm, moist heat is best for relieving stiffness and pain. Acetaminophen does not have antiinflammatory effects. Range of motion exercises should not be done during periods of inflammation."
+                },
+                {
+                    question: "What needs to be included as essential teaching for adolescents with systemic lupus erythematosus (SLE)?",
+                    options: [
+                        "High calorie diet because of increased metabolic needs",
+                        "Home schooling to decrease the risk of infections",
+                        "Protection from sun and fluorescent lights to minimize rash",
+                        "Intensive exercise regimen to build up muscle strength and endurance"
+                    ],
+                    correct: 2,
+                    rationale: "The photosensitive rash is a major concern for individuals with SLE. Adolescents who spend time outdoors need to use sunscreens with a high SPF, hats, and clothing. Uncovered fluorescent lights can also cause a photosensitivity reaction."
+                },
+                {
+                    question: "The nurse is teaching the parent of a 4-year-old child with a cast on the arm about care at home. What statement by the parent indicates a correct understanding of the teaching?",
+                    options: [
+                        "I should have the affected limb hang in a dependent position.",
+                        "I will use an ice pack to relieve the itching.",
+                        "I should avoid keeping the injured arm elevated.",
+                        "I will expect the fingers to be swollen for the next 3 days."
+                    ],
+                    correct: 1,
+                    rationale: "Teaching the parent to use an ice pack to relieve the itching is an important aspect when planning discharge for a child with a cast. The affected limb should not be allowed to hang in a dependent position for more than 30 minutes. The affected arm should be kept elevated as much as possible."
+                },
+                {
+                    question: "The nurse is teaching the parents of a 1-month-old infant with developmental dysplasia of the hip about preventing skin breakdown under the Pavlik harness. What statement by the parent would indicate a correct understanding of the teaching?",
+                    options: [
+                        "I should gently massage the skin under the straps once a day to stimulate circulation.",
+                        "I will apply a lotion for sensitive skin under the straps after my baby has been given a bath to prevent skin irritation.",
+                        "I should remove the harness several times a day to prevent contractures.",
+                        "I will place the diaper over the harness, preferably using a superabsorbent disposable diaper that is relatively thin."
+                    ],
+                    correct: 0,
+                    rationale: "To prevent skin breakdown with an infant who has developmental dysplasia of the hip and is in a Pavlik harness, the parent should gently massage the skin under the straps once a day to stimulate circulation. The parent should not apply lotions or powder because this could irritate the skin. The parent should not remove the harness, except during a bath, and should place the diaper under the straps."
+                },
+                {
+                    question: "A neonate is born with mild clubfeet. When the parents ask the nurse how this will be corrected, what should the nurse explain?",
+                    options: [
+                        "Traction is tried first.",
+                        "Surgical intervention is needed.",
+                        "Frequent, serial casting is tried first.",
+                        "Children outgrow this condition when they learn to walk."
+                    ],
+                    correct: 2,
+                    rationale: "Serial casting is begun shortly after birth, before discharge from the nursery. Successive casts allow for gradual stretching of skin and tight structures on the medial side of the foot. Manipulation and casting of the leg are repeated frequently (every week) to accommodate the rapid growth of early infancy."
+                },
+                {
+                    question: "An infant is born with one lower limb deficiency. When is the optimum time for the child to be fitted with a functional prosthetic device?",
+                    options: [
+                        "As soon as possible after birth",
+                        "When the infant is developmentally ready to stand up",
+                        "At about ages 12 to 15 months, when most children are walking",
+                        "At about 4 years, when the healthy limb is not growing so rapidly"
+                    ],
+                    correct: 1,
+                    rationale: "An infant should be fitted with a functional prosthetic leg when the infant is developmentally ready to pull to a standing position. When the infant begins limb exploration, a soft prosthesis can be used. The child should begin using the prosthesis as part of his or her normal development."
+                },
+                {
+                    question: "The nurse knows that parents need further teaching with regard to the treatment of congenital clubfoot when they state what?",
+                    options: [
+                        "We'll keep the cast dry.",
+                        "We're happy this is the only cast our baby will need.",
+                        "We'll watch for any swelling of the foot while the cast is on.",
+                        "We're getting a special car seat to accommodate the cast."
+                    ],
+                    correct: 1,
+                    rationale: "The common approach to clubfoot management and treatment is the Ponseti method. Serial casting is begun shortly after birth. Weekly gentle manipulation and stretching of the foot along with placement of serial long leg casts allow for gradual repositioning of the foot. If parents state that this is the only cast the infant will need, they need further teaching."
+                },
+                {
+                    question: "A child has just returned from surgery for repair of a fractured femur. The child has a long-leg cast on. The toes on the leg with the cast are edematous, but they have color, sensitivity, and movement. What action should the nurse take?",
+                    options: [
+                        "Call the health care provider to report the edema.",
+                        "Elevate the foot and leg on pillows.",
+                        "Apply a warm moist pack to the foot.",
+                        "Encourage movement of toes."
+                    ],
+                    correct: 1,
+                    rationale: "During the first few hours after a cast is applied, the chief concern is that the extremity may continue to swell to the extent that the cast becomes a tourniquet, shutting off circulation and producing neurovascular complications (compartment syndrome). One measure to reduce the likelihood of this problem is to elevate the body part and thereby increase venous return."
+                },
+                {
+                    question: "After spinal fusion surgery the nurse should check for signs of what?",
+                    options: [
+                        "Seizure activity",
+                        "Increased intracranial pressure",
+                        "Impaired color, sensitivity, and movement to the lower extremities",
+                        "Impaired pupillary response during neurologic checks"
+                    ],
+                    correct: 2,
+                    rationale: "In addition to the usual postoperative assessments of wound, circulation, and vital signs, the neurologic status of the patient's extremities requires special attention. Prompt recognition of any neurologic impairment is imperative because delayed paralysis may develop that requires surgical intervention."
+                },
+                {
+                    question: "What should the nurse plan for an immobilized child in cervical traction to prevent deep vein thrombosis (DVT)?",
+                    options: [
+                        "Elevate the child's legs.",
+                        "Place a foot cradle on the bed.",
+                        "Place a pillow under the child's knees.",
+                        "Assist the child to dorsiflex the feet and rotate the ankles."
+                    ],
+                    correct: 3,
+                    rationale: "For a child who is immobilized, circulatory stasis and DVT development are prevented by instructing patients to change positions frequently, dorsiflex their feet and rotate the ankles, sit in a bedside chair periodically, or ambulate several times daily."
+                },
+                {
+                    question: "The nurse is teaching a child with a cast about cast removal. What should the nurse teach the child about cast removal?",
+                    options: [
+                        "The cast cutter will be a quiet machine.",
+                        "You will feel cold as the cast is removed.",
+                        "You will feel a tickly sensation as the cast is removed.",
+                        "The cast cutter cuts through the cast like a circular saw."
+                    ],
+                    correct: 2,
+                    rationale: "Cutting the cast to remove it or to relieve tightness is frequently a frightening experience for children. Because it works by vibration, a cast cutter cuts only the hard surface of the cast. The oscillating blade vibrates back and forth very rapidly and will not cut when placed lightly on the skin. Children have described it as producing a tickly sensation."
+                },
+                {
+                    question: "A 3-year-old child has a femoral shaft fracture. The nurse recognizes that the approximate healing time for this child is how long?",
+                    options: [
+                        "2 weeks",
+                        "4 weeks",
+                        "6 weeks",
+                        "8 weeks"
+                    ],
+                    correct: 1,
+                    rationale: "The approximate healing times for a femoral shaft fracture are as follows: neonatal period, 2 to 3 weeks; early childhood, 4 weeks; later childhood, 6 to 8 weeks; and adolescence, 8 to 12 weeks."
+                },
+                {
+                    question: "The nurse is teaching infant care to parents with an infant who has been diagnosed with osteogenesis imperfecta (OI). What should the nurse include in the teaching session?",
+                    options: [
+                        "Bisphosphonate therapy is not beneficial for OI.",
+                        "Physical therapy should be avoided as it may cause damage to bones.",
+                        "Lift the infant by the buttocks, not the ankles, when changing diapers.",
+                        "The infant should meet expected gross motor development without assistive devices."
+                    ],
+                    correct: 2,
+                    rationale: "Infants and children with this disorder require careful handling to prevent fractures. They must be supported when they are being turned, positioned, moved, and held. Even changing a diaper may cause a fracture in severely affected infants. These children should never be held by the ankles when being diapered but should be gently lifted by the buttocks or supported with pillows."
+                }
+            ],
+            
+            'multiple-response': [
+                {
+                    question: "In teaching a 16-year-old adolescent who was recently diagnosed with systemic lupus erythematosus (SLE), what statements should the nurse include? (Select all that apply.)",
+                    options: [
+                        "You should use a moisturizer with a sun protection factor (SPF) of 30.",
+                        "You should avoid pregnancy because this can cause a flare-up.",
+                        "You should not receive any immunizations in the future.",
+                        "You may need to be on a low-protein, high-carbohydrate diet.",
+                        "You should expect to lose weight while taking steroids.",
+                        "You may need to modify your daily recreational activities."
+                    ],
+                    correct: [0, 1, 5],
+                    rationale: "Teaching for an adolescent with SLE should foster adaptation and self-advocacy and include using a moisturizer with an SPF of 30, avoiding pregnancy because it can produce a flare-up, and modifying recreational activities but continuing with daily exercise as an essential part of the treatment plan. The adolescent should continue to receive immunizations as scheduled, should expect to gain weight while on steroid therapy, and would not have a specialized diet."
+                },
+                {
+                    question: "The nurse is caring for a child immobilized because of Russel traction. What interventions should the nurse implement to prevent renal calculi? (Select all that apply.)",
+                    options: [
+                        "Monitor output.",
+                        "Encourage the patient to drink apple juice.",
+                        "Encourage milk intake.",
+                        "Ensure adequate fluids.",
+                        "Encourage the patient to drink cranberry juice."
+                    ],
+                    correct: [0, 3, 4],
+                    rationale: "To prevent renal calculi in a child who is immobilized, a nurse should monitor output; ensure adequate fluids; and encourage cranberry juice, which acidifies urine. Apple juice and milk alkalize the urine, so they should not be encouraged."
+                },
+                {
+                    question: "The nurse is assisting with application of a synthetic cast on a child with a fractured humerus. What are the advantages of a synthetic cast over a plaster of Paris cast? (Select all that apply.)",
+                    options: [
+                        "Less bulky",
+                        "Drying time is faster",
+                        "Molds readily to body part",
+                        "Permits regular clothing to be worn",
+                        "Can be cleaned with small amount of soap and water"
+                    ],
+                    correct: [0, 1, 3, 4],
+                    rationale: "The advantages of synthetic casts over plaster of Paris casts are that they are less bulky, dry faster, permit regular clothes to be worn, and can be cleaned. Plaster of Paris casts mold readily to a body part, but synthetic casts do not mold easily to body parts."
+                },
+                {
+                    question: "A child has had a short-arm synthetic cast applied. What should the nurse teach to the child and parents about cast care? (Select all that apply.)",
+                    options: [
+                        "Relieve itching with heat.",
+                        "Elevate the arm when resting.",
+                        "Observe the fingers for any evidence of discoloration.",
+                        "Do not allow the child to put anything inside the cast.",
+                        "Examine the skin at the cast edges for any breakdown."
+                    ],
+                    correct: [1, 2, 3, 4],
+                    rationale: "Cast care involves elevating the arm, observing the fingers for evidence of discoloration, not allowing the child to put anything inside the cast, and examining the skin at the edges of the cast for any breakdown. Ice, not heat, should be applied to relieve itching."
+                },
+                {
+                    question: "The nurse is conducting preoperative teaching to parents and their child about an external fixation device. What should the nurse include in the teaching session? (Select all that apply.)",
+                    options: [
+                        "Pin care",
+                        "Crutch walking",
+                        "Modifications in activity",
+                        "Observing pin sites for infection",
+                        "Full weight bearing will be allowed after 24 hours"
+                    ],
+                    correct: [0, 1, 2, 3],
+                    rationale: "The device is attached surgically by securing a series of external full or half rings to the bone with wires. Children and parents should be instructed in pin care, including observation for infection and loosening of pins. Partial weight bearing is allowed, and the child needs to learn to walk with crutches. Alterations in activity include modifications at school and in physical education. Full weight bearing is not allowed until the distraction is completed and bone consolidation has occurred."
+                },
+                {
+                    question: "The nurse is caring for a 14-year-old child with systemic lupus erythematous (SLE). What clinical manifestations should the nurse expect to observe? (Select all that apply.)",
+                    options: [
+                        "Arthralgia",
+                        "Weight gain",
+                        "Polycythemia",
+                        "Abdominal pain",
+                        "Glomerulonephritis"
+                    ],
+                    correct: [0, 3, 4],
+                    rationale: "Clinical manifestations of SLE include arthralgia, abdominal pain, and glomerulonephritis. Weight loss, not gain, and anemia, not polycythemia, are manifestations of SLE."
+                },
+                {
+                    question: "The nurse is caring for a 14-year-old child with juvenile idiopathic arthritis (JIA). What clinical manifestations should the nurse expect to observe? (Select all that apply.)",
+                    options: [
+                        "Erythema over joints",
+                        "Soft tissue contractures",
+                        "Swelling in multiple joints",
+                        "Morning stiffness of the joints",
+                        "Loss of motion in the affected joints"
+                    ],
+                    correct: [1, 2, 3, 4],
+                    rationale: "Whether single or multiple joints are involved, stiffness, swelling, and loss of motion develop in the affected joints in JIA. The swelling results from soft tissue edema, joint effusion, and synovial thickening. Morning stiffness of the joint(s) is characteristic and present on arising in the morning or after inactivity. Soft tissue contractures develop later in the disease."
+                },
+                {
+                    question: "The school nurse recognizes that the adverse effects of performance-enhancing substances can include what? (Select all that apply.)",
+                    options: [
+                        "Depression",
+                        "Dehydration",
+                        "Hypotension",
+                        "Aggressiveness",
+                        "Changes in libido"
+                    ],
+                    correct: [0, 3, 4],
+                    rationale: "Mood changes have been observed as adverse effects of using performance-enhancing substances, including aggressiveness, changes in libido, depression, anxiety, and psychosis. Fluid retention, not dehydration, and hypertension, not hypotension, are adverse effects of performance-enhancing substances."
+                }
+            ],
+            
+            'dosage': [
+                {
+                    question: "The health care provider has prescribed sulfasalazine (Azulfidine) 5 mg/kg PO per dose twice a day for a child with juvenile arthritis. The child weighs 55 lb. Calculate the dose (in mg) the nurse should administer for one dose.",
+                    options: ["100 mg", "110 mg", "120 mg", "125 mg"],
+                    correct: 3,
+                    rationale: "55 lb ÷ 2.2 = 25 kg. Dose = 5 mg/kg × 25 kg = 125 mg/dose"
+                },
+                {
+                    question: "The health care provider has prescribed cyclosporine (Sandimmune) 5 mg/kg/day PO divided twice daily for a child with juvenile arthritis. The child weighs 110 lb. Calculate the dose (in mg) the nurse should administer for one dose.",
+                    options: ["100 mg", "120 mg", "125 mg", "150 mg"],
+                    correct: 2,
+                    rationale: "110 lb ÷ 2.2 = 50 kg. Total daily dose = 5 mg/kg × 50 kg = 250 mg/day. Divided bid → per dose = 250 mg ÷ 2 = 125 mg"
+                },
+                {
+                    question: "The health care provider has prescribed azathioprine (Imuran) 1 mg/kg/day PO for a child with juvenile arthritis. The child weighs 77 lb. Calculate the daily dose (in mg).",
+                    options: ["30 mg", "35 mg", "40 mg", "45 mg"],
+                    correct: 1,
+                    rationale: "77 lb ÷ 2.2 = 35 kg. Dose = 1 mg/kg × 35 kg = 35 mg/day"
+                },
+                {
+                    question: "The health care provider has prescribed hydroxychloroquine (Plaquenil) 5 mg/kg/day PO divided bid for a child with systemic lupus erythematosus. The child weighs 66 lb. Calculate the dose (in mg) the nurse should administer for one dose.",
+                    options: ["60 mg", "70 mg", "75 mg", "80 mg"],
+                    correct: 2,
+                    rationale: "66 lb ÷ 2.2 = 30 kg. Total daily dose = 5 mg/kg × 30 kg = 150 mg/day. Divided bid → per dose = 150 mg ÷ 2 = 75 mg"
+                }
+            ],
+            
+            'fracture-types': [
+                {
+                    question: "Which type of fracture is defined as 'slanting and circular, twisting around the bone shaft'?",
+                    options: ["Transverse", "Oblique", "Spiral", "Comminuted"],
+                    correct: 2,
+                    rationale: "A spiral fracture results from a twisting force, causing a helical break around the bone."
+                },
+                {
+                    question: "Which type of fracture involves 'small fragments of bone broken from the fractured shaft lying in the surrounding tissue'?",
+                    options: ["Transverse", "Oblique", "Spiral", "Comminuted"],
+                    correct: 3,
+                    rationale: "A comminuted fracture is one in which the bone is shattered into three or more fragments."
+                },
+                {
+                    question: "Which type of fracture is described as 'crosswise at right angles to the long axis of the bone'?",
+                    options: ["Transverse", "Oblique", "Spiral", "Comminuted"],
+                    correct: 0,
+                    rationale: "A transverse fracture runs straight across the bone shaft, perpendicular to its long axis."
+                },
+                {
+                    question: "Which type of fracture is defined as 'slanting but straight between a horizontal and a perpendicular direction'?",
+                    options: ["Transverse", "Oblique", "Spiral", "Comminuted"],
+                    correct: 1,
+                    rationale: "An oblique fracture occurs at an angle diagonal to the long axis of the bone, but is a straight line (not twisted)."
+                }
+            ]
+        };
+
+        let currentSection = 'multiple-choice';
+        let currentQuestion = 0;
+        let selectedOption = null;
+        let selectedOptions = [];
+        let isSubmitted = false;
+        let answers = {
+            'multiple-choice': Array(sections['multiple-choice'].length).fill(null),
+            'multiple-response': Array(sections['multiple-response'].length).fill({selected: [], submitted: false}),
+            'dosage': Array(sections['dosage'].length).fill(null),
+            'fracture-types': Array(sections['fracture-types'].length).fill(null),
+            'all': Array(
+                sections['multiple-choice'].length + 
+                sections['multiple-response'].length + 
+                sections['dosage'].length +
+                sections['fracture-types'].length
+            ).fill(null)
+        };
+
+        function setSection(section) {
+            currentSection = section;
+            currentQuestion = 0;
+            selectedOption = null;
+            selectedOptions = [];
+            isSubmitted = false;
+            
+            document.querySelectorAll('.section-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            loadQuestion();
+        }
+
+        function isMultipleResponseQuestion() {
+            if (currentSection === 'all') {
+                const questionData = getCurrentQuestionData();
+                return Array.isArray(questionData?.correct);
+            }
+            return currentSection === 'multiple-response';
+        }
+
+        function isFractureTypesSection() {
+            if (currentSection === 'all') {
+                const questionData = getCurrentQuestionData();
+                return questionData?.section === 'fracture-types';
+            }
+            return currentSection === 'fracture-types';
+        }
+
+        function isDosageSection() {
+            if (currentSection === 'all') {
+                const questionData = getCurrentQuestionData();
+                return questionData?.section === 'dosage';
+            }
+            return currentSection === 'dosage';
+        }
+
+        function getCurrentQuestionData() {
+            if (currentSection === 'all') {
+                if (currentQuestion < sections['multiple-choice'].length) {
+                    return {
+                        ...sections['multiple-choice'][currentQuestion],
+                        section: 'multiple-choice',
+                        originalIndex: currentQuestion
+                    };
+                } else if (currentQuestion < sections['multiple-choice'].length + sections['multiple-response'].length) {
+                    const idx = currentQuestion - sections['multiple-choice'].length;
+                    return {
+                        ...sections['multiple-response'][idx],
+                        section: 'multiple-response',
+                        originalIndex: idx
+                    };
+                } else if (currentQuestion < sections['multiple-choice'].length + sections['multiple-response'].length + sections['dosage'].length) {
+                    const idx = currentQuestion - sections['multiple-choice'].length - sections['multiple-response'].length;
+                    return {
+                        ...sections['dosage'][idx],
+                        section: 'dosage',
+                        originalIndex: idx
+                    };
+                } else {
+                    const idx = currentQuestion - sections['multiple-choice'].length - sections['multiple-response'].length - sections['dosage'].length;
+                    return {
+                        ...sections['fracture-types'][idx],
+                        section: 'fracture-types',
+                        originalIndex: idx
+                    };
+                }
+            } else {
+                return sections[currentSection][currentQuestion];
+            }
+        }
+
+        function loadQuestion() {
+            const questionData = getCurrentQuestionData();
+            
+            if (!questionData) return;
+            
+            const isMultipleResponse = isMultipleResponseQuestion();
+            
+            // Update UI elements visibility
+            document.getElementById('matchingContainer').style.display = 'none';
+            document.getElementById('options').style.display = 'flex';
+            document.getElementById('multipleSelectIndicator').style.display = isMultipleResponse ? 'block' : 'none';
+            document.getElementById('multipleSelectInstructions').style.display = isMultipleResponse ? 'block' : 'none';
+            document.getElementById('cancelBtn').classList.remove('show');
+            document.getElementById('submitBtn').style.display = isMultipleResponse ? 'flex' : 'none';
+            document.getElementById('questionNumber').textContent = currentQuestion + 1;
+            
+            let totalQuestions;
+            if (currentSection === 'all') {
+                totalQuestions = sections['multiple-choice'].length + 
+                               sections['multiple-response'].length + 
+                               sections['dosage'].length +
+                               sections['fracture-types'].length;
+            } else {
+                totalQuestions = sections[currentSection].length;
+            }
+            
+            const progress = ((currentQuestion + 1) / totalQuestions) * 100;
+            document.getElementById('progressBar').style.width = `${progress}%`;
+            document.getElementById('counter').textContent = `${currentQuestion + 1}/${totalQuestions}`;
+            
+            document.getElementById('question').textContent = questionData.question;
+            loadOptions(questionData);
+            
+            document.getElementById('feedback').style.display = 'none';
+            document.getElementById('rationale').classList.remove('show');
+            
+            document.getElementById('prevBtn').disabled = currentQuestion === 0;
+            const isLastQuestion = currentQuestion >= totalQuestions - 1;
+            document.getElementById('nextBtn').textContent = isLastQuestion ? 'Finish ➡️' : 'Next ➡️';
+            document.getElementById('nextBtn').disabled = true;
+            
+            // Load saved answer state
+            const storedAnswer = answers[currentSection][currentQuestion];
+            if (storedAnswer !== null && storedAnswer !== undefined) {
+                if (isMultipleResponse) {
+                    selectedOptions = storedAnswer.selected || [];
+                    isSubmitted = storedAnswer.submitted || false;
+                    
+                    if (isSubmitted) {
+                        showFeedbackForMultipleResponse(questionData);
+                        document.getElementById('nextBtn').disabled = false;
+                        document.getElementById('submitBtn').disabled = true;
+                    } else {
+                        highlightSelectedOptionsForMultipleResponse();
+                        document.getElementById('submitBtn').disabled = selectedOptions.length === 0;
+                        document.getElementById('nextBtn').disabled = false;
+                        if (selectedOptions.length > 0) {
+                            document.getElementById('cancelBtn').classList.add('show');
+                        }
+                    }
+                } else {
+                    selectedOption = storedAnswer;
+                    highlightSelectedOption(storedAnswer, questionData);
+                    showFeedback(storedAnswer, questionData);
+                    document.getElementById('nextBtn').disabled = false;
+                    document.getElementById('cancelBtn').classList.add('show');
+                }
+            } else {
+                selectedOption = null;
+                selectedOptions = [];
+                isSubmitted = false;
+                if (isMultipleResponse) {
+                    document.getElementById('submitBtn').disabled = true;
+                }
+            }
+        }
+
+        function loadOptions(questionData) {
+            const optionsContainer = document.getElementById('options');
+            optionsContainer.innerHTML = '';
+            
+            questionData.options.forEach((option, index) => {
+                const optionElement = document.createElement('div');
+                optionElement.className = 'option';
+                optionElement.innerHTML = `
+                    <div class="option-letter">${String.fromCharCode(65 + index)}</div>
+                    <div class="option-text">${option}</div>
+                `;
+                optionElement.onclick = () => selectOption(index, questionData);
+                optionsContainer.appendChild(optionElement);
+            });
+        }
+
+        function selectOption(index, questionData) {
+            if (!questionData) questionData = getCurrentQuestionData();
+            
+            if (isMultipleResponseQuestion()) {
+                handleMultipleResponseSelect(index, questionData);
+            } else {
+                handleSingleSelect(index, questionData);
+            }
+        }
+
+        function handleSingleSelect(index, questionData) {
+            if (!questionData) questionData = getCurrentQuestionData();
+            
+            answers[currentSection][currentQuestion] = index;
+            selectedOption = index;
+            
+            highlightSelectedOption(index, questionData);
+            showFeedback(index, questionData);
+            document.getElementById('nextBtn').disabled = false;
+            document.getElementById('cancelBtn').classList.add('show');
+        }
+
+        function handleMultipleResponseSelect(index, questionData) {
+            if (!questionData) questionData = getCurrentQuestionData();
+            if (isSubmitted) return;
+            
+            const optionIndex = selectedOptions.indexOf(index);
+            if (optionIndex === -1) {
+                selectedOptions.push(index);
+            } else {
+                selectedOptions.splice(optionIndex, 1);
+            }
+            
+            const options = document.querySelectorAll('.option');
+            options.forEach((option, i) => {
+                option.classList.remove('selected', 'correct', 'incorrect');
+                if (selectedOptions.includes(i)) {
+                    option.classList.add('selected');
+                }
+            });
+            
+            if (!answers[currentSection][currentQuestion]) {
+                answers[currentSection][currentQuestion] = {selected: [], submitted: false};
+            }
+            answers[currentSection][currentQuestion].selected = selectedOptions;
+            answers[currentSection][currentQuestion].submitted = false;
+            
+            document.getElementById('submitBtn').disabled = selectedOptions.length === 0;
+            document.getElementById('nextBtn').disabled = false;
+            document.getElementById('cancelBtn').classList.toggle('show', selectedOptions.length > 0);
+        }
+
+        function highlightSelectedOption(index, questionData) {
+            if (!questionData) questionData = getCurrentQuestionData();
+            
+            const options = document.querySelectorAll('.option');
+            
+            options.forEach((option, i) => {
+                option.classList.remove('selected', 'correct', 'incorrect');
+                
+                if (i === index) {
+                    if (i === questionData.correct) {
+                        option.classList.add('correct');
+                    } else {
+                        option.classList.add('incorrect');
+                        options[questionData.correct].classList.add('correct');
+                    }
+                }
+            });
+        }
+
+        function highlightSelectedOptionsForMultipleResponse() {
+            const options = document.querySelectorAll('.option');
+            
+            options.forEach((option, i) => {
+                option.classList.remove('selected', 'correct', 'incorrect');
+                if (selectedOptions.includes(i)) {
+                    option.classList.add('selected');
+                }
+            });
+        }
+
+        function submitAnswer() {
+            if (selectedOptions.length === 0) return;
+            
+            isSubmitted = true;
+            
+            if (!answers[currentSection][currentQuestion]) {
+                answers[currentSection][currentQuestion] = {selected: [], submitted: false};
+            }
+            answers[currentSection][currentQuestion].submitted = true;
+            
+            const questionData = getCurrentQuestionData();
+            showFeedbackForMultipleResponse(questionData);
+            document.getElementById('nextBtn').disabled = false;
+            document.getElementById('submitBtn').disabled = true;
+            document.getElementById('cancelBtn').classList.remove('show');
+        }
+
+        function showFeedback(index, questionData) {
+            if (!questionData) questionData = getCurrentQuestionData();
+            
+            const feedback = document.getElementById('feedback');
+            const feedbackIcon = document.getElementById('feedbackIcon');
+            const feedbackText = document.getElementById('feedbackText');
+            const rationale = document.getElementById('rationale');
+            const rationaleText = document.getElementById('rationaleText');
+            
+            if (index === questionData.correct) {
+                feedback.className = 'feedback correct';
+                feedbackIcon.textContent = '✅';
+                feedbackText.textContent = 'Correct! Well done.';
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedbackIcon.textContent = '❌';
+                const correctLetter = String.fromCharCode(65 + questionData.correct);
+                feedbackText.textContent = `Incorrect. Correct: ${correctLetter}`;
+            }
+            
+            feedback.style.display = 'flex';
+            rationaleText.textContent = questionData.rationale;
+            rationale.classList.add('show');
+        }
+
+        function showFeedbackForMultipleResponse(questionData) {
+            if (!questionData) questionData = getCurrentQuestionData();
+            
+            const feedback = document.getElementById('feedback');
+            const feedbackIcon = document.getElementById('feedbackIcon');
+            const feedbackText = document.getElementById('feedbackText');
+            const rationale = document.getElementById('rationale');
+            const rationaleText = document.getElementById('rationaleText');
+            
+            const allCorrectSelected = questionData.correct.every(c => selectedOptions.includes(c));
+            const noIncorrectSelected = selectedOptions.every(s => questionData.correct.includes(s));
+            
+            const options = document.querySelectorAll('.option');
+            options.forEach((option, i) => {
+                option.classList.remove('selected', 'correct', 'incorrect');
+                if (questionData.correct.includes(i)) {
+                    option.classList.add('correct');
+                }
+                if (selectedOptions.includes(i) && !questionData.correct.includes(i)) {
+                    option.classList.add('incorrect');
+                }
+            });
+            
+            if (allCorrectSelected && noIncorrectSelected) {
+                feedback.className = 'feedback correct';
+                feedbackIcon.textContent = '✅';
+                feedbackText.textContent = 'Perfect! All correct selected.';
+            } else if (allCorrectSelected && !noIncorrectSelected) {
+                feedback.className = 'feedback incorrect';
+                feedbackIcon.textContent = '⚠️';
+                feedbackText.textContent = 'Almost! All correct + some incorrect.';
+            } else if (!allCorrectSelected && noIncorrectSelected) {
+                feedback.className = 'feedback incorrect';
+                feedbackIcon.textContent = '⚠️';
+                feedbackText.textContent = 'Partially correct! Some correct, missed others.';
+            } else {
+                feedback.className = 'feedback incorrect';
+                feedbackIcon.textContent = '❌';
+                feedbackText.textContent = 'Incorrect. Missed correct & selected incorrect.';
+            }
+            
+            feedback.style.display = 'flex';
+            rationaleText.textContent = questionData.rationale;
+            rationale.classList.add('show');
+        }
+
+        function cancelSelection() {
+            const questionData = getCurrentQuestionData();
+            
+            if (isMultipleResponseQuestion()) {
+                selectedOptions = [];
+                isSubmitted = false;
+                
+                const options = document.querySelectorAll('.option');
+                options.forEach(option => {
+                    option.classList.remove('selected', 'correct', 'incorrect');
+                });
+                
+                if (answers[currentSection][currentQuestion]) {
+                    answers[currentSection][currentQuestion] = {selected: [], submitted: false};
+                }
+                
+                document.getElementById('nextBtn').disabled = true;
+                document.getElementById('submitBtn').disabled = true;
+                document.getElementById('feedback').style.display = 'none';
+                document.getElementById('rationale').classList.remove('show');
+                document.getElementById('cancelBtn').classList.remove('show');
+            } else {
+                answers[currentSection][currentQuestion] = null;
+                selectedOption = null;
+                
+                const options = document.querySelectorAll('.option');
+                options.forEach(option => {
+                    option.classList.remove('selected', 'correct', 'incorrect');
+                });
+                
+                document.getElementById('feedback').style.display = 'none';
+                document.getElementById('rationale').classList.remove('show');
+                document.getElementById('nextBtn').disabled = true;
+                document.getElementById('cancelBtn').classList.remove('show');
+            }
+        }
+
+        function nextCard() {
+            const totalQuestions = getTotalQuestions();
+            
+            if (currentQuestion < totalQuestions - 1) {
+                currentQuestion++;
+                selectedOption = null;
+                selectedOptions = [];
+                isSubmitted = false;
+                loadQuestion();
+            } else {
+                let correctCount = 0;
+                let totalAnswered = 0;
+                
+                Object.keys(answers).forEach(section => {
+                    answers[section].forEach((answer, index) => {
+                        if (answer !== null) {
+                            totalAnswered++;
+                            const questionData = getQuestionData(section, index);
+                            
+                            if (Array.isArray(questionData?.correct)) {
+                                if (answer.submitted && Array.isArray(answer.selected)) {
+                                    const allCorrect = questionData.correct.every(c => answer.selected.includes(c));
+                                    const noIncorrect = answer.selected.every(s => questionData.correct.includes(s));
+                                    if (allCorrect && noIncorrect) correctCount++;
+                                }
+                            } else {
+                                if (answer === questionData?.correct) correctCount++;
+                            }
+                        }
+                    });
+                });
+                
+                alert(`Quiz completed!\n\nAnswered: ${totalAnswered}\nCorrect: ${correctCount}\n\nClick OK to restart.`);
+                
+                currentSection = 'multiple-choice';
+                currentQuestion = 0;
+                selectedOption = null;
+                selectedOptions = [];
+                isSubmitted = false;
+                answers = {
+                    'multiple-choice': Array(sections['multiple-choice'].length).fill(null),
+                    'multiple-response': Array(sections['multiple-response'].length).fill({selected: [], submitted: false}),
+                    'dosage': Array(sections['dosage'].length).fill(null),
+                    'fracture-types': Array(sections['fracture-types'].length).fill(null),
+                    'all': Array(
+                        sections['multiple-choice'].length + 
+                        sections['multiple-response'].length + 
+                        sections['dosage'].length +
+                        sections['fracture-types'].length
+                    ).fill(null)
+                };
+                
+                setSection('multiple-choice');
+            }
+        }
+
+        function previousCard() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                const storedAnswer = answers[currentSection][currentQuestion];
+                
+                if (isMultipleResponseQuestion()) {
+                    selectedOptions = storedAnswer?.selected || [];
+                    isSubmitted = storedAnswer?.submitted || false;
+                } else {
+                    selectedOption = storedAnswer;
+                }
+                
+                loadQuestion();
+            }
+        }
+
+        function getTotalQuestions() {
+            if (currentSection === 'all') {
+                return sections['multiple-choice'].length + 
+                       sections['multiple-response'].length + 
+                       sections['dosage'].length +
+                       sections['fracture-types'].length;
+            } else {
+                return sections[currentSection].length;
+            }
+        }
+
+        function getQuestionData(section, index) {
+            if (section === 'all') {
+                if (index < sections['multiple-choice'].length) {
+                    return sections['multiple-choice'][index];
+                } else if (index < sections['multiple-choice'].length + sections['multiple-response'].length) {
+                    return sections['multiple-response'][index - sections['multiple-choice'].length];
+                } else if (index < sections['multiple-choice'].length + sections['multiple-response'].length + sections['dosage'].length) {
+                    return sections['dosage'][index - sections['multiple-choice'].length - sections['multiple-response'].length];
+                } else {
+                    return sections['fracture-types'][index - sections['multiple-choice'].length - sections['multiple-response'].length - sections['dosage'].length];
+                }
+            } else {
+                return sections[section][index];
+            }
+        }
+
+        // Initialize
+        setSection('multiple-choice');
+        
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(event) {
+            if (event.key >= '1' && event.key <= '5') {
+                const index = parseInt(event.key) - 1;
+                const questionData = getCurrentQuestionData();
+                selectOption(index, questionData);
+            } else if (event.key >= 'a' && event.key <= 'e') {
+                const index = event.key.charCodeAt(0) - 97;
+                const questionData = getCurrentQuestionData();
+                selectOption(index, questionData);
+            } else if (event.key === 'Enter' && isMultipleResponseQuestion()) {
+                if (selectedOptions.length > 0 && !isSubmitted) {
+                    submitAnswer();
+                }
+            } else if (event.key === 'ArrowLeft') {
+                if (!document.getElementById('prevBtn').disabled) {
+                    previousCard();
+                }
+            } else if (event.key === 'ArrowRight') {
+                if (!document.getElementById('nextBtn').disabled) {
+                    nextCard();
+                }
+            } else if (event.key === ' ' || event.key === 'Spacebar') {
+                if (!document.getElementById('nextBtn').disabled && !isMultipleResponseQuestion()) {
+                    nextCard();
+                }
+            } else if (event.key === 'Escape') {
+                cancelSelection();
+            }
+        });
+    </script>
+</body>
+</html>
